@@ -2,8 +2,8 @@ const express = require("express")
 const body_parser = require("body-parser")
 const cors = require("cors")
 const {config} = require("dotenv")
-
-
+const swaggerUi = require("swagger-ui-express")
+const swaggerFile = require("../swagger-output.json")
 config();
 
 const {run, getDb} = require("./config/db")
@@ -11,6 +11,10 @@ const Error = require("./error/ErrorHandler")
 const app = express()
 
 // Route Imports
+app.use('/api-docs',
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerFile)
+)
 const users = require("./routes/user.route") 
 
 
@@ -19,7 +23,7 @@ const users = require("./routes/user.route")
 // Middlewares
 app.use(cors())
 app.use(express.json())
-app.use(body_parser.urlencoded)
+app.use(body_parser.urlencoded())
 // Routes
 app.use("/users", users);
 // Error Handlers
