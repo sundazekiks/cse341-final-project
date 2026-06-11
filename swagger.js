@@ -1,11 +1,14 @@
 const swaggerAutogen = require('swagger-autogen')();
+const {config} = require("dotenv")
+config();
 
 const doc = {
   info: {
     title: 'My API',
     description: 'Description'
   },
-  host: 'localhost:3000'
+  host: process.env.HOST || 'localhost:3000',
+  schemes: ['http', 'https']
 };
 
 const outputFile = './swagger-output.json';
